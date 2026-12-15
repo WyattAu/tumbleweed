@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Compile dev form (vendored header)
         run: g++ -std=c++23 -O2 -Wall -Wextra -Wpedantic -o /tmp/tw tumbleweed.cpp
       - name: Conformance bridge (tests/conformance.cpp — game-spec Lean model mirror)
@@ -33,7 +33,7 @@ jobs:
           python3 scripts/match.py --red /tmp/tw --white /tmp/tw-sub --pairs 1 | tee /tmp/match.log
           ! grep -qE 'illegal move|unparseable|timeout|quit/eof' /tmp/match.log
       - name: Upload submission artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: codecup-submission
           path: submission/tumbleweed.cpp
